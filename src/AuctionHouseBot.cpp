@@ -240,9 +240,9 @@ uint32 AuctionHouseBot::GetStackSizeForItem(ItemTemplate const* itemProto) const
 
 void AuctionHouseBot::CalculateItemValue(ItemTemplate const* itemProto, uint64& outBidPrice, uint64& outBuyoutPrice)
 {
-    // Start with a buyout price related to the sell price, if configured
+    // Start with a buyout price related to the buy price, if configured
     if (UseItemSellPriceIfHigherThanPriceMinimumCenterBase == true)
-        outBuyoutPrice = itemProto->SellPrice;
+        outBuyoutPrice = itemProto->BuyPrice;
     else
         outBuyoutPrice = 1; // Avoid zeros
 
